@@ -19,9 +19,9 @@ const CARDIO_GUIDE_SEO_OVERRIDES: Record<
   { title: string; description: string }
 > = {
   "ski-erg": {
-    title: "Ski Erg Benefits, Form & Starter Workout | BTB Fitness",
+    title: "Benefits of the Ski Erg, Form & Home Workout | BTB Fitness",
     description:
-      "Ski erg benefits: full-body, low-impact conditioning that is easy on the knees. Learn stroke technique, three effort tiers and a starter session.",
+      "Benefits of the ski erg: full-body, low-impact cardio that is easy on the knees. Learn form, three effort tiers, a starter session and home options.",
   },
 };
 
