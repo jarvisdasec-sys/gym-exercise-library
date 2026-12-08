@@ -6,6 +6,7 @@ import { HomepageWodPreview } from "./HomepageWodPreview";
 import { StarterPlanPromo, STARTER_PLAN_URL } from "./StarterPlanPromo";
 import { GoalBasedStartPathway } from "./GoalBasedStartPathway";
 import { BlogSpotlight } from "./BlogSpotlight";
+import { HomepagePromoVideo } from "./HomepagePromoVideo";
 
 const FEATURED_PLATES = ["barbell-bench-press", "lat-pulldown", "leg-press", "dumbbell-lateral-raise"]
   .map((slug) => EXERCISES.find((exercise) => exercise.slug === slug))
@@ -261,6 +262,7 @@ export function GrowthContent({
           </div>
         </div>
       </section>
+      <HomepagePromoVideo />
       <div className="growth-strip">
         <div className="growth-wrap">
           <a href="/start" className="text-lime underline decoration-lime/40 underline-offset-4">New to BTB? Start here →</a>
