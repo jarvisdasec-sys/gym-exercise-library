@@ -1,3 +1,5 @@
+import { LeadCaptureForm } from "./LeadCaptureForm";
+
 export const STARTER_PLAN_URL = "/7-day-starter";
 export const STARTER_PDF_URL = "/downloads/btb-7-day-starter-plan.pdf";
 
@@ -33,6 +35,7 @@ export function StarterPlanPromo() {
             No account or email signup needed. General education—not a
             personalized medical, training, or dietary prescription.
           </p>
+          <LeadCaptureForm kind="starter-pdf" />
         </div>
         <div className="growth-paper">
           <span className="growth-kicker">START SMALL / REPEAT WHAT WORKS</span>
