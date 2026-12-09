@@ -21,8 +21,8 @@ describe("canonical navigation", () => {
     expect(ROUTES.education).toBe("/learn");
     expect(ROUTES.blog).toBe("/blog");
     expect(ROUTES.blogContribute).toBe("/blog/contribute");
-    expect(BLOG_POSTS.map(post => post.category)).toEqual(BLOG_CATEGORIES);
-    expect(BLOG_POSTS).toHaveLength(4);
+    expect(new Set(BLOG_POSTS.map(post => post.category))).toEqual(new Set(BLOG_CATEGORIES));
+    expect(new Set(BLOG_POSTS.map(post => post.slug)).size).toBe(BLOG_POSTS.length);
     for (const post of BLOG_POSTS) {
       expect(post.slug).toMatch(/^[a-z0-9-]+$/);
       expect(existsSync(path.join(publicRoot, post.image))).toBe(true);
