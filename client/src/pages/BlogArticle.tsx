@@ -8,6 +8,8 @@ import {
   getCommunityBlogPost,
   type CommunityBlogPost as CommunityPost,
 } from "@/lib/blogSubmissions";
+import { BLOG_ARTICLE_PATH } from "@/lib/routes";
+import { isCommunityPostId } from "@shared/communityPostId";
 import NotFound from "@/pages/NotFound";
 
 function CommunityArticle({ post }: { post: CommunityPost }) {
@@ -42,7 +44,7 @@ function CommunityArticle({ post }: { post: CommunityPost }) {
 }
 
 export default function BlogArticle() {
-  const [, params] = useRoute("/blog/:slug");
+  const [, params] = useRoute(BLOG_ARTICLE_PATH);
   const slug = params?.slug ?? "";
   const post = getBlogPost(slug);
   const [communityPost, setCommunityPost] = useState<CommunityPost | null>(null);
@@ -50,7 +52,7 @@ export default function BlogArticle() {
   const [communityLoadError, setCommunityLoadError] = useState(false);
 
   useEffect(() => {
-    if (!slug || post) {
+    if (!isCommunityPostId(slug) || post) {
       setCommunityPost(null);
       setLoadingCommunityPost(false);
       setCommunityLoadError(false);

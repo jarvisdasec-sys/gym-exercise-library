@@ -1,10 +1,6 @@
 import { useEffect } from "react";
 import { SiteNav } from "../components/SiteNav";
 import { GrowthContent } from "../components/GrowthContent";
-import { BtbMotion } from "../components/BtbMotion";
-import { GroupWorkoutPromo } from "../components/GroupWorkoutPromo";
-import { InstagramFollow } from "../components/InstagramFollow";
-import { HomepageDashboard } from "../components/MemberDashboard";
 import { applyGrowthMetadata, PLANNER_URL } from "../lib/growth";
 
 export default function BrandHome() {
@@ -14,10 +10,6 @@ export default function BrandHome() {
     <>
       <SiteNav active="home" />
       <GrowthContent plannerUrl={plannerUrl} />
-      <HomepageDashboard />
-      <GroupWorkoutPromo />
-      <BtbMotion />
-      <InstagramFollow />
     </>
   );
 }

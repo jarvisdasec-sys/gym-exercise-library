@@ -1,7 +1,142 @@
 {
   "buildCommand": "pnpm build",
   "outputDirectory": "dist/public",
+  "functions": {
+    "api/community-article.ts": {
+      "includeFiles": "dist/public/{app,404}.html"
+    }
+  },
   "redirects": [
+    {
+      "source": "/physical-fitness/running",
+      "destination": "/cardio",
+      "permanent": true
+    },
+    {
+      "source": "/physical-fitness/running/",
+      "destination": "/cardio",
+      "permanent": true
+    },
+    {
+      "source": "/fitness/warm-up-and-cooldown",
+      "destination": "/mobility",
+      "permanent": true
+    },
+    {
+      "source": "/fitness/warm-up-and-cooldown/",
+      "destination": "/mobility",
+      "permanent": true
+    },
+    {
+      "source": "/fitness-calculators/bmi",
+      "destination": "/calculators#bmi",
+      "permanent": true
+    },
+    {
+      "source": "/fitness-calculators/bmi/",
+      "destination": "/calculators#bmi",
+      "permanent": true
+    },
+    {
+      "source": "/fitness-calculators",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/fitness-calculators/",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/fitness",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/fitness/",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/workouts/today",
+      "destination": "/wod",
+      "permanent": true
+    },
+    {
+      "source": "/workouts/today/",
+      "destination": "/wod",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/resources/",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/app",
+      "destination": "/start#btb-app",
+      "permanent": true
+    },
+    {
+      "source": "/app/",
+      "destination": "/start#btb-app",
+      "permanent": true
+    },
+    {
+      "source": "/downloads",
+      "destination": "/stickers",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/",
+      "destination": "/stickers",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/foods",
+      "destination": "/nutrition",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/foods/",
+      "destination": "/nutrition",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/education",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/education/",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/grocery-planner",
+      "destination": "/nutrition/meal-prep",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/grocery-planner/",
+      "destination": "/nutrition/meal-prep",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/search",
+      "destination": "/nutrition",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/search/",
+      "destination": "/nutrition",
+      "permanent": true
+    },
     {
       "source": "/app-features",
       "destination": "/",
@@ -771,22 +906,6 @@
       "destination": "/app.html"
     },
     {
-      "source": "/app",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/app/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/blog/:slug/",
-      "destination": "/app.html"
-    },
-    {
       "source": "/blog/contribute",
       "destination": "/app.html"
     },
@@ -800,46 +919,6 @@
     },
     {
       "source": "/calculators/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/downloads",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/downloads/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/fitness",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/fitness-calculators",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/fitness-calculators/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/fitness-calculators/bmi",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/fitness-calculators/bmi/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/fitness/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/fitness/warm-up-and-cooldown",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/fitness/warm-up-and-cooldown/",
       "destination": "/app.html"
     },
     {
@@ -1091,30 +1170,6 @@
       "destination": "/app.html"
     },
     {
-      "source": "/nutrition/education",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/nutrition/education/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/nutrition/foods",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/nutrition/foods/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/nutrition/grocery-planner",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/nutrition/grocery-planner/",
-      "destination": "/app.html"
-    },
-    {
       "source": "/nutrition/meal-prep",
       "destination": "/app.html"
     },
@@ -1123,35 +1178,11 @@
       "destination": "/app.html"
     },
     {
-      "source": "/nutrition/search",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/nutrition/search/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/physical-fitness/running",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/physical-fitness/running/",
-      "destination": "/app.html"
-    },
-    {
       "source": "/reset-password",
       "destination": "/app.html"
     },
     {
       "source": "/reset-password/",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/resources",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/resources/",
       "destination": "/app.html"
     },
     {
@@ -2323,20 +2354,20 @@
       "destination": "/app.html"
     },
     {
-      "source": "/workouts/today",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/workouts/today/",
-      "destination": "/app.html"
-    },
-    {
       "source": "/workouts/upper-body",
       "destination": "/app.html"
     },
     {
       "source": "/workouts/upper-body/",
       "destination": "/app.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/community-article?btbArticleId=:slug"
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/api/community-article?btbArticleId=:slug"
     }
   ]
 }

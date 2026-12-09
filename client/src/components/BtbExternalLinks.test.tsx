@@ -22,30 +22,31 @@ function expectSafeExternalLink(link: HTMLAnchorElement | null, href: string) {
 }
 
 describe("BTB direct app and Instagram links", () => {
-  it("keeps the homepage hero focused and places app/social links in the app section", () => {
+  it("keeps the homepage hero focused and places app and social links among the supporting tools", () => {
     const host = parseMarkup(
       renderToStaticMarkup(createElement(GrowthContent))
     );
-    expect(host.querySelector(`.growth-hero a[href="${APP_STORE_URL}"]`)).toBeNull();
-    expect(host.querySelector(`.growth-hero a[href="${INSTAGRAM_URL}"]`)).toBeNull();
+    expect(
+      host.querySelector(`.growth-hero a[href="${APP_STORE_URL}"]`)
+    ).toBeNull();
+    expect(
+      host.querySelector(`.growth-hero a[href="${INSTAGRAM_URL}"]`)
+    ).toBeNull();
     const section = host.querySelector("#btb-app");
     expect(section).not.toBeNull();
     const app = section!.querySelector<HTMLAnchorElement>(
       `a[href="${APP_STORE_URL}"]`
     );
-    const instagram = section!.querySelector<HTMLAnchorElement>(
-      `a[href="${INSTAGRAM_URL}"]`
+    const instagram = host.querySelector<HTMLAnchorElement>(
+      `.growth-explore a[href="${INSTAGRAM_URL}"]`
     );
     expectSafeExternalLink(app, APP_STORE_URL);
     expectSafeExternalLink(instagram, INSTAGRAM_URL);
     expect(app!.textContent).toContain("View BTB on the App Store");
     expect(instagram!.textContent).toContain("Follow BTB on Instagram");
-    expect(app!.getAttribute("aria-label")).toContain("opens in a new tab");
-    expect(instagram!.getAttribute("aria-label")).toContain(
-      "opens in a new tab"
-    );
-    expect(app!.classList.contains("growth-action")).toBe(true);
-    expect(host.querySelector('a[href="/start"]')).not.toBeNull();
+    expect(app!.textContent).toContain("opens in a new tab");
+    expect(instagram!.textContent).toContain("opens in a new tab");
+    expect(app!.classList.contains("growth-text-link")).toBe(true);
   });
 
   it("keeps the app download and Instagram follow links together in the site-wide footer", () => {

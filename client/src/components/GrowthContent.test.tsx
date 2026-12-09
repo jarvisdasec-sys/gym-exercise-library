@@ -22,7 +22,9 @@ describe("BTB growth release", () => {
     const html = renderToStaticMarkup(createElement(GrowthContent));
     document.body.innerHTML = html;
     const hero = document.querySelector(".growth-hero")!;
-    expect(hero.querySelector("h1")?.textContent).toBe("Build your firstconsistent week.");
+    expect(hero.querySelector("h1")?.textContent).toBe(
+      "Build your firstconsistent week."
+    );
     expect(hero.textContent).toContain("7-day plan for adults");
     const actions = hero.querySelectorAll(".growth-actions a");
     expect(actions[0].getAttribute("href")).toBe("/7-day-starter");
@@ -32,15 +34,42 @@ describe("BTB growth release", () => {
     expect(hero.textContent).toContain("No account or email signup");
     expect(html).toContain("Own the form.");
     expect(html).toContain("Download Free Chapter 1 (PDF)");
-    expect(html).toContain("View all 54 plates");
-    expect(html.indexOf("WORKOUT OF THE DAY")).toBeLessThan(html.indexOf("BTB READING ROOM / FREE CHAPTER 1"));
-    expect(html.indexOf("BTB READING ROOM / FREE CHAPTER 1")).toBeLessThan(html.indexOf("EXERCISE LIBRARY / 54 PLATES"));
-    expect(html.indexOf("EXERCISE LIBRARY / 54 PLATES")).toBeLessThan(html.indexOf("BTB FITNESS &amp; HEALTH / COMPANION APP"));
-    expect(html).toContain(PLANNER_URL.replaceAll("&", "&amp;"));
-    expect(html).toContain(APP_STORE_URL);
-    expect(html).toContain("/exercises");
-    expect(html).toContain('href="/exercises#exercise-results"');
-    expect(html).toContain("/downloads/btb-weekly-starter.html");
+    const guides = hero.nextElementSibling!;
+    expect(guides.getAttribute("aria-labelledby")).toBe(
+      "beginner-guides-title"
+    );
+    expect(
+      Array.from(
+        guides.querySelectorAll("a"),
+        link => link.querySelector(".growth-kicker")?.textContent
+      )
+    ).toEqual(["01 / GYM", "02 / HOME", "03 / MEAL PREP"]);
+    expect(guides.nextElementSibling?.id).toBe("exercise-preview");
+    expect(hero.querySelector('a[href="/BTB_Chapter_1.pdf"]')).toBeNull();
+    const closingAction = document.querySelector(
+      ".growth-final .growth-action"
+    )!;
+    expect(closingAction.getAttribute("href")).toBe(
+      actions[0].getAttribute("href")
+    );
+    expect(closingAction.textContent).toBe(actions[0].textContent);
+    for (const href of [
+      PLANNER_URL,
+      APP_STORE_URL,
+      "/exercises#exercise-results",
+      "/workouts",
+      "/wod",
+      "/nutrition/meal-prep",
+      "/learn",
+      "/blog",
+      "/workouts/groups",
+      "/instagram",
+    ]) {
+      expect(document.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    }
+    expect(
+      renderToStaticMarkup(createElement(GrowthContent, { page: "start" }))
+    ).toContain("/downloads/btb-weekly-starter.html");
     expect(html).not.toContain("Trusted by thousands");
     const plus = renderToStaticMarkup(
       createElement(GrowthContent, { page: "plus" })
@@ -58,7 +87,7 @@ describe("BTB growth release", () => {
       "scrollIntoView"
     );
     const scrollIntoView = vi.fn();
-    window.requestAnimationFrame = (callback) => {
+    window.requestAnimationFrame = callback => {
       callback(0);
       return 1;
     };
@@ -71,15 +100,27 @@ describe("BTB growth release", () => {
     document.body.append(host);
     const root = createRoot(host);
     try {
-      await act(async () => root.render(createElement(GrowthContent, { page: "start" })));
+      await act(async () =>
+        root.render(createElement(GrowthContent, { page: "start" }))
+      );
       expect(host.querySelector("#btb-app")).not.toBeNull();
-      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
+      expect(scrollIntoView).toHaveBeenCalledWith({
+        behavior: "auto",
+        block: "start",
+      });
       await act(async () => root.unmount());
     } finally {
       window.requestAnimationFrame = previousRaf;
       window.cancelAnimationFrame = previousCancelRaf;
-      if (descriptor) Object.defineProperty(HTMLElement.prototype, "scrollIntoView", descriptor);
-      else delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+      if (descriptor)
+        Object.defineProperty(
+          HTMLElement.prototype,
+          "scrollIntoView",
+          descriptor
+        );
+      else
+        delete (HTMLElement.prototype as { scrollIntoView?: unknown })
+          .scrollIntoView;
     }
   });
   it("validates and encodes a draft rather than claiming delivery", () => {

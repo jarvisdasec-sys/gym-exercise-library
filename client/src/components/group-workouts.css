@@ -10,7 +10,7 @@
   margin-top: 48px;
   padding-top: 36px;
   border-top: 1px solid var(--crew-line);
-  scroll-margin-top: calc(var(--book-banner-height, 0px) + 96px);
+  scroll-margin-top: 96px;
 }
 .btb-workouts *,
 .btb-workouts *::before,
@@ -358,7 +358,7 @@
 .btb-workouts .timer {
   align-self: start;
   position: sticky;
-  top: calc(var(--book-banner-height, 0px) + 90px);
+  top: 90px;
   padding: 22px 18px;
   border: 1px solid var(--crew-line);
   border-top: 3px solid var(--crew-green);
@@ -440,7 +440,7 @@
   margin: 12px 0 0;
 }
 .btb-workouts .safety-note {
-  margin-top: calc(var(--book-banner-height, 0px) + 90px);
+  margin-top: 90px;
   padding: 16px 18px;
   border: 1px solid var(--crew-line);
   border-radius: 0;
@@ -597,7 +597,7 @@
   margin-top: 10px;
 }
 .btb-workouts .timer {
-  max-height: calc(100dvh - var(--book-banner-height, 0px) - 110px);
+  max-height: calc(100dvh - 110px);
   overflow-y: auto;
 }
 @media (max-width: 800px) {

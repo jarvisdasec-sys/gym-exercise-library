@@ -64,8 +64,8 @@ describe("live BTB app group-workout integration", () => {
     await clickLink('header a[href="/"]');
     await waitForHeading("Build your first");
     expect(
-      host.querySelector('a[href="/workouts/groups"]')?.textContent
-    ).toContain("Open Group Workouts");
-    expect(host.querySelector("#instagram-follow-heading")).not.toBeNull();
+      host.querySelector('main a[href="/workouts/groups"]')?.textContent
+    ).toContain("Explore group workouts");
+    expect(host.querySelector('main a[href="/instagram"]')).not.toBeNull();
   });
 });
