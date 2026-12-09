@@ -161,3 +161,8 @@ export function useAuth() {
   if (!context) throw new Error("useAuth must be used inside AuthProvider");
   return context;
 }
+
+/** Safe for components that may render outside AuthProvider (e.g. isolated tests). */
+export function useOptionalAuth() {
+  return useContext(AuthContext);
+}
