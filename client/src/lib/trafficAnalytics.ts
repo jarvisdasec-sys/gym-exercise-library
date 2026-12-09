@@ -4,7 +4,7 @@ import { FEATURED_REELS, instagramReelUrl } from "./featuredReels";
 
 // Public, write-only project ingestion token. This is not a personal API key.
 export const TRAFFIC_PROJECT_TOKEN =
-  "phc_pENU4P53hdZp3p5e6sRoWdPB3kuBR9vpYwKkxCVTvZ9v";
+  "phc_m6bh5RUygxZebChJyBdzYyZnHcvjiTazHvhnks5y7rG6";
 export const TRAFFIC_API_HOST = "https://us.i.posthog.com";
 export const TRAFFIC_HOSTS = new Set([
   "www.btbfitnessandhealth.com",
@@ -114,9 +114,14 @@ export function sanitizeTrafficEvent<
   T extends { event: string; properties: Record<string, unknown> },
 >(event: T): T | null {
   if (
-    !["$pageview", "$pageleave", "btb_social_click", "btb_tool_click"].includes(
-      event.event
-    )
+    ![
+      "$pageview",
+      "$pageleave",
+      "btb_social_click",
+      "btb_tool_click",
+      "signup_started",
+      "signup_completed",
+    ].includes(event.event)
   )
     return null;
   const rawUrl = event.properties.$current_url;
@@ -355,5 +360,32 @@ export async function captureGrowthClick(
     );
   } catch {
     /* Tools work without analytics. */
+  }
+}
+
+/** Account-creation funnel. Only the fixed method label is sent: never an email, password, or user id. */
+export async function captureSignupEvent(
+  event: "signup_started" | "signup_completed",
+  method: "email" | "google"
+): Promise<void> {
+  if (typeof window === "undefined") return;
+  const rawUrl = window.location.href;
+  const clean = sanitizePageUrl(rawUrl);
+  if (!clean) return;
+  try {
+    const sdk = loadedSdk ?? (await trafficSdk());
+    if (!sdk || !shouldTrackTraffic()) return;
+    sdk.capture(
+      event,
+      {
+        method,
+        $current_url: clean,
+        ...campaignProperties(rawUrl),
+        ...testProperties(rawUrl),
+      },
+      { transport: "sendBeacon", send_instantly: true }
+    );
+  } catch {
+    /* Sign-up works without analytics. */
   }
 }

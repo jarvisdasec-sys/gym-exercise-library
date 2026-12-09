@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { captureSignupEvent } from "@/lib/trafficAnalytics";
 import {
   initialRecoveryStatus,
   isPasswordRecoveryUrl,
@@ -113,6 +114,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           password,
           options: { emailRedirectTo: window.location.origin },
         });
+        if (!error) void captureSignupEvent("signup_completed", "email");
         return error?.message ?? null;
       },
       async requestPasswordReset(email) {

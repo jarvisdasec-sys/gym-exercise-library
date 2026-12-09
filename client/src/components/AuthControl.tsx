@@ -3,6 +3,7 @@ import { LogOut, UserRound } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isValidEmail } from "@/lib/passwordRecovery";
+import { captureSignupEvent } from "@/lib/trafficAnalytics";
 import { Link } from "wouter";
 
 export function AuthControl({ compact = false }: { compact?: boolean } = {}) {
@@ -30,6 +31,7 @@ export function AuthControl({ compact = false }: { compact?: boolean } = {}) {
   };
 
   const changeMode = (nextMode: "signin" | "signup" | "forgot") => {
+    if (nextMode === "signup") void captureSignupEvent("signup_started", "email");
     setMode(nextMode);
     setError(null);
     setSuccess(null);
@@ -67,7 +69,7 @@ export function AuthControl({ compact = false }: { compact?: boolean } = {}) {
               {error && <p className="text-xs text-red-300">{error}</p>}
               {success && <p role="status" className="text-xs text-lime">{success}</p>}
               <button disabled={busy} className="h-11 w-full bg-lime text-sm font-bold text-black disabled:opacity-60">{busy ? "Working..." : mode === "signin" ? "Sign In" : mode === "signup" ? "Create Account" : "Send reset link"}</button>
-              {mode !== "forgot" && <button type="button" onClick={async () => setError(await signInWithGoogle())} className="h-10 w-full border border-white/20 text-sm font-semibold hover:border-lime hover:text-lime">Continue with Google</button>}
+              {mode !== "forgot" && <button type="button" onClick={async () => { if (mode === "signup") void captureSignupEvent("signup_started", "google"); setError(await signInWithGoogle()); }} className="h-10 w-full border border-white/20 text-sm font-semibold hover:border-lime hover:text-lime">Continue with Google</button>}
               {mode === "signin" && <button type="button" onClick={() => changeMode("forgot")} className="w-full text-xs text-white/60 hover:text-lime">Forgot password?</button>}
               <button type="button" onClick={() => changeMode(mode === "signin" ? "signup" : "signin")} className="w-full text-xs text-white/60 hover:text-lime">{mode === "signin" ? "Need an account? Sign up" : "Already registered? Sign in"}</button>
             </form>
