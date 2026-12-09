@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+
+const GoalAccountPrompt = lazy(() => import("@/components/GoalAccountPrompt"));
 
 type GoalId = "learn" | "train" | "nutrition";
 
@@ -203,6 +205,11 @@ export function GoalBasedStartPathway({
               Reset this goal
             </button>
           </div>
+          {completedCount >= 1 && hydrated ? (
+            <Suspense fallback={null}>
+              <GoalAccountPrompt />
+            </Suspense>
+          ) : null}
 
           <ol className="divide-y divide-white/10">
             {activePath.steps.map((step, index) => {
