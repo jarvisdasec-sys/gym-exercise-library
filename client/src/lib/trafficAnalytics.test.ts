@@ -326,3 +326,15 @@ describe("navigation-delivery regressions", () => {
     );
   });
 });
+
+it("limits article traffic tracking to the three public first-week guides", () => {
+  for (const slug of [
+    "a-simple-first-strength-week",
+    "beginner-strength-workout-at-home",
+    "easy-meal-prep-for-your-first-training-week",
+  ]) {
+    expect(isPublicTrafficPath(`/blog/${slug}`)).toBe(true);
+  }
+  expect(isPublicTrafficPath("/blog/contribute")).toBe(false);
+  expect(isPublicTrafficPath("/blog/arbitrary-community-post")).toBe(false);
+});

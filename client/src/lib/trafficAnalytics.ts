@@ -1,3 +1,4 @@
+import { isBeginnerGuide } from "./beginnerGuidePaths";
 import type { PostHog, PostHogConfig } from "posthog-js";
 import { FEATURED_REELS, instagramReelUrl } from "./featuredReels";
 
@@ -54,6 +55,7 @@ export function isPublicTrafficPath(pathname: string): boolean {
     return false;
   return (
     publicPages.has(path) ||
+    (path.startsWith("/blog/") && isBeginnerGuide(path.slice("/blog/".length))) ||
     /^\/(e|workouts|cardio|learn)\/[a-z0-9][a-z0-9-]*$/.test(path) ||
     /^\/workouts\/programs\/[a-z0-9-]+\/[1-9][0-9]*\/[1-9][0-9]*$/.test(path)
   );

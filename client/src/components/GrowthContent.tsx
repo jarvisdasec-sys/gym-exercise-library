@@ -6,6 +6,7 @@ import { HomepageWodPreview } from "./HomepageWodPreview";
 import { StarterPlanPromo, STARTER_PLAN_URL } from "./StarterPlanPromo";
 import { GoalBasedStartPathway } from "./GoalBasedStartPathway";
 import { BlogSpotlight } from "./BlogSpotlight";
+import { BeginnerGuideLinks } from "./BeginnerGuideLinks";
 import { HomepagePromoVideo } from "./HomepagePromoVideo";
 
 const FEATURED_PLATES = ["barbell-bench-press", "lat-pulldown", "leg-press", "dumbbell-lateral-raise"]
@@ -47,6 +48,7 @@ export function GrowthContent({
         </section>
         <GoalBasedStartPathway recipePlannerUrl={plannerUrl} />
         <StarterPlanPromo />
+        <BeginnerGuideLinks />
         <section className="growth-section">
           <div className="growth-wrap growth-split">
             <div>
@@ -272,6 +274,7 @@ export function GrowthContent({
           <span>Author-led education</span>
         </div>
       </div>
+      <BeginnerGuideLinks />
       {page === "home" && <BlogSpotlight />}
       <section aria-labelledby="beginner-path-heading" className="growth-section border-b border-white/10">
         <div className="growth-wrap">
