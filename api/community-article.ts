@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { communityArticleStatus } from "../server/communityArticle";
+import { communityArticleStatus } from "../server/communityArticle.js";
 
 export default async function communityArticle(
   req: IncomingMessage & { query?: Record<string, string | string[]> },

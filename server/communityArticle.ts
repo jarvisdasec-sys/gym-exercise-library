@@ -1,4 +1,4 @@
-import { isCommunityPostId } from "../shared/communityPostId";
+import { isCommunityPostId } from "../shared/communityPostId.js";
 
 /** Only a confirmed empty result is a 404. Don't treat a database outage as a deleted post. */
 export async function communityArticleStatus(
