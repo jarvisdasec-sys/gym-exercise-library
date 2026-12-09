@@ -16,7 +16,7 @@ import {
 import { getExerciseGuide } from "../client/src/lib/exerciseGuides";
 import { EXERCISE_SEARCH_GUIDES } from "../client/src/lib/exerciseSearchGuides";
 import { ExerciseSearchDetails } from "../client/src/components/ExerciseSearchDetails";
-import { LEGACY_ROUTE_REDIRECTS, ROUTES } from "../client/src/lib/routes";
+import { BLOG_ARTICLE_PATH, RETIRED_ROUTE_REDIRECTS, ROUTES } from "../client/src/lib/routes";
 import { WORKOUTS } from "../client/src/lib/workouts";
 import {
   CARDIO,
@@ -582,6 +582,7 @@ function StaticLibrary() {
           movement blueprint, setup, execution, cues, common mistakes, and
           safety notes.
         </p>
+        <div id="exercise-results" className="scroll-mt-24">
         {CATEGORIES.map(category => {
           const exercises = INDEXED_EXERCISES.filter(
             exercise => exercise.category === category.id
@@ -629,6 +630,7 @@ function StaticLibrary() {
             </section>
           );
         })}
+        </div>
       </main>
       <PublicFooter />
     </>
@@ -1063,8 +1065,6 @@ function buildManifest(): RouteManifest {
     "/reset-password",
     ...Object.values(ROUTES).filter(route => !snapshotPaths.has(route)),
     "/blog/contribute",
-    "/blog/:slug",
-    ...Object.keys(LEGACY_ROUTE_REDIRECTS),
     ...WORKOUTS.map(workout => `/workouts/${workout.slug}`),
     ...EDU_ARTICLES.map(article => `/learn/${article.slug}`),
     ...TRAINING_PROGRAMS.flatMap(program =>
@@ -1078,7 +1078,7 @@ function buildManifest(): RouteManifest {
   ];
   return {
     snapshotRoutes,
-    appRoutes: uniqueRoutes(appRoutes),
+    appRoutes: uniqueRoutes(appRoutes.filter(route => !Object.hasOwn(RETIRED_ROUTE_REDIRECTS, route))),
     guideSlugs: INDEXED_EXERCISES.map(exercise => exercise.slug),
     cardioSlugs: CARDIO.map(exercise => exercise.slug),
     compareSlugs: SKI_ERG_COMPARISONS.map(page => page.slug),
@@ -1115,17 +1115,15 @@ function vercelConfig(manifest: RouteManifest) {
     source,
     destination: "/app.html",
   }));
-  const redirects = [
-    // /app-features was linked from search results but never existed.
-    ...withTrailingSlash(["/app-features"]).map(source => ({
-      source,
-      destination: "/",
-      permanent: true,
-    })),
-  ];
+  const redirects = Object.entries(RETIRED_ROUTE_REDIRECTS).flatMap(
+    ([path, destination]) => withTrailingSlash([path]).map(source => ({ source, destination, permanent: true }))
+  );
   return {
     buildCommand: "pnpm build",
     outputDirectory: "dist/public",
+    functions: {
+      "api/community-article.ts": { includeFiles: "dist/public/{app,404}.html" },
+    },
     redirects,
     rewrites: [
       ...snapshotRewrites,
@@ -1133,6 +1131,7 @@ function vercelConfig(manifest: RouteManifest) {
       ...cardioRewrites,
       ...compareRewrites,
       ...appRewrites,
+      ...withTrailingSlash([BLOG_ARTICLE_PATH]).map(source => ({ source, destination: "/api/community-article?btbArticleId=:slug" })),
     ],
   };
 }

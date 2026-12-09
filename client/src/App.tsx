@@ -8,6 +8,7 @@ import { RouteMetadata } from "@/components/RouteMetadata";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { SavedProvider } from "@/contexts/SavedContext";
 import { Redirect, Route, Switch } from "wouter";
+import { BLOG_ARTICLE_PATH, RETIRED_ROUTE_REDIRECTS } from "./lib/routes";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import BrandHome from "./pages/BrandHome";
@@ -50,52 +51,16 @@ function Router() {
   return (
     <Suspense fallback={<RouteLoading />}>
       <Switch>
-      {/* Legacy public URLs: keep existing bookmarks and production tabs useful. */}
+      {/* Keep client navigation and server redirects on the same route map. */}
+      {Object.entries(RETIRED_ROUTE_REDIRECTS).map(([source, destination]) => (
+        <Route key={source} path={source}><Redirect to={destination} /></Route>
+      ))}
       <Route path="/exercises" component={Home} />
-      <Route path="/physical-fitness/running">
-        <Redirect to="/cardio" />
-      </Route>
-      <Route path="/fitness/warm-up-and-cooldown">
-        <Redirect to="/mobility" />
-      </Route>
-      <Route path="/fitness-calculators/bmi">
-        <Redirect to="/calculators#bmi" />
-      </Route>
-      <Route path="/fitness-calculators">
-        <Redirect to="/calculators" />
-      </Route>
-      <Route path="/fitness">
-        <Redirect to="/learn" />
-      </Route>
-      <Route path="/workouts/today">
-        <Redirect to="/wod" />
-      </Route>
-      <Route path="/resources">
-        <Redirect to="/learn" />
-      </Route>
-      <Route path="/app">
-        <Redirect to="/start#btb-app" />
-      </Route>
-      <Route path="/downloads">
-        <Redirect to="/stickers" />
-      </Route>
       <Route path="/account" component={Account} />
-      <Route path="/nutrition/foods">
-        <Redirect to="/nutrition" />
-      </Route>
-      <Route path="/nutrition/education">
-        <Redirect to="/learn" />
-      </Route>
-      <Route path="/nutrition/grocery-planner">
-        <Redirect to="/nutrition/meal-prep" />
-      </Route>
-      <Route path="/nutrition/search">
-        <Redirect to="/nutrition" />
-      </Route>
       <Route path={"/"} component={BrandHome} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/contribute" component={BlogSubmit} />
-      <Route path="/blog/:slug" component={BlogArticle} />
+      <Route path={BLOG_ARTICLE_PATH} component={BlogArticle} />
       <Route path="/start" component={StartHere} />
       <Route path="/plus" component={PlusInterest} />
       <Route path="/instagram" component={InstagramPage} />

@@ -2,16 +2,23 @@ import { useEffect } from "react";
 import { APP_STORE_URL, PLANNER_URL } from "../lib/growth";
 import { INSTAGRAM_URL } from "../lib/social";
 import { EXERCISES } from "../lib/exercises";
-import { HomepageWodPreview } from "./HomepageWodPreview";
-import { StarterPlanPromo, STARTER_PLAN_URL } from "./StarterPlanPromo";
+import {
+  StarterPlanPromo,
+  STARTER_PDF_URL,
+  STARTER_PLAN_URL,
+} from "./StarterPlanPromo";
 import { GoalBasedStartPathway } from "./GoalBasedStartPathway";
-import { BlogSpotlight } from "./BlogSpotlight";
 import { BeginnerGuideLinks } from "./BeginnerGuideLinks";
 import { HomepagePromoVideo } from "./HomepagePromoVideo";
 
-const FEATURED_PLATES = ["barbell-bench-press", "lat-pulldown", "leg-press", "dumbbell-lateral-raise"]
-  .map((slug) => EXERCISES.find((exercise) => exercise.slug === slug))
-  .filter((exercise) => exercise !== undefined);
+const FEATURED_PLATES = [
+  "barbell-bench-press",
+  "lat-pulldown",
+  "leg-press",
+  "dumbbell-lateral-raise",
+]
+  .map(slug => EXERCISES.find(exercise => exercise.slug === slug))
+  .filter(exercise => exercise !== undefined);
 
 export function GrowthContent({
   page = "home",
@@ -24,7 +31,9 @@ export function GrowthContent({
     if (page !== "start" || !window.location.hash) return;
     const targetId = decodeURIComponent(window.location.hash.slice(1));
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById(targetId)?.scrollIntoView({ behavior: "auto", block: "start" });
+      document
+        .getElementById(targetId)
+        ?.scrollIntoView({ behavior: "auto", block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [page]);
@@ -210,310 +219,275 @@ export function GrowthContent({
         </section>
       </main>
     );
+  const tools = [
+    {
+      title: "Workouts",
+      description:
+        "Find a session for today or build one around your time and equipment.",
+      href: "/workouts",
+      label: "Browse workouts",
+      extra: { href: "/wod", label: "Today's workout" },
+    },
+    {
+      title: "Meal planning",
+      description:
+        "Pick recipes and turn them into a shopping and prep list. Your plan stays in this browser.",
+      href: plannerUrl,
+      label: "Open the Meal Planner",
+      extra: { href: "/nutrition/meal-prep", label: "Meal prep guide" },
+    },
+    {
+      title: "Fitness education",
+      description:
+        "Learn the basics of strength, cardio, recovery and nutrition at your own pace.",
+      href: "/learn",
+      label: "Explore education",
+      extra: { href: "/blog", label: "Read the blog" },
+    },
+    {
+      title: "Group workouts",
+      description:
+        "Plan a session with friends and see what's coming up over the next 15 days.",
+      href: "/workouts/groups",
+      label: "Explore group workouts",
+    },
+    {
+      title: "BTB on iPhone",
+      description:
+        "Track workouts and nutrition in the separate iOS app. Web planner data does not sync with the app.",
+      href: APP_STORE_URL,
+      label: "View BTB on the App Store",
+      external: true,
+    },
+    {
+      title: "BTB community",
+      description:
+        "Watch form breakdowns and find practical tips for your next session.",
+      href: "/instagram",
+      label: "Watch BTB clips",
+      extra: {
+        href: INSTAGRAM_URL,
+        label: "Follow BTB on Instagram",
+        external: true,
+      },
+    },
+  ];
   return (
-    <main className="growth-main">
-      <section className="growth-hero">
+    <main className="growth-main growth-home" id="main-content">
+      <section className="growth-hero" aria-labelledby="home-title">
         <img
           className="growth-hero-photo"
           src="/images/site/btb-movement-index-hero-optimized.webp"
-          alt="BTB training illustration in a black and neon-green gym"
+          alt=""
           fetchPriority="high"
         />
         <div className="growth-hero-shade" />
         <div className="growth-wrap growth-hero-content">
-          <img
-            src="/images/site/btb-logo-300.png"
-            width={300}
-            height={300}
-            alt="BTB Fitness & Health logo"
-            className="mb-6 h-36 w-36 md:h-44 md:w-44"
-          />
-          <p className="growth-kicker">
-            NEW OR RETURNING TO EXERCISE / START SMALL
-          </p>
-          <h1>
+          <p className="growth-kicker">FOR NEW &amp; RETURNING EXERCISERS</p>
+          <h1 id="home-title">
             Build your first
             <br />
             <em>consistent week.</em>
           </h1>
           <p className="growth-lead">
-            New to exercise or coming back after a break? Start with a free
-            7-day plan for adults: simple training, meal prep, recovery, and
-            gym or equipment-light home options you can adapt to your life.
+            A free 7-day plan for adults with simple gym or home workouts, meal
+            prep, and recovery. Start where you are and go at your own pace.
           </p>
           <div className="growth-actions">
             <a href={STARTER_PLAN_URL} className="growth-action">
-              Open the free 7-day plan <span aria-hidden="true">→</span>
+              Get the free 7-day plan <span aria-hidden="true">→</span>
             </a>
             <a href="/exercises" className="growth-secondary">
-              Explore the Exercise Library <span>→</span>
+              Explore the Exercise Library <span aria-hidden="true">→</span>
             </a>
           </div>
           <p className="growth-fine">
-            No account or email signup · Free web plan + PDF · Start at your own pace
+            Free web plan + printable PDF. No account or email signup needed.
           </p>
-          <div className="growth-hero-label">
-            <span className="growth-kicker">THE BTB APPROACH</span>
-            <p>
-              Learn the movement.
-              <br />
-              Plan the meals.
-              <br />
-              <strong>Repeat what works.</strong>
-            </p>
-          </div>
         </div>
       </section>
-      <HomepagePromoVideo />
-      <div className="growth-strip">
-        <div className="growth-wrap">
-          <a href="/start" className="text-lime underline decoration-lime/40 underline-offset-4">New to BTB? Start here →</a>
-          <span>54 exercise blueprints</span>
-          <span>Complete recipe planning</span>
-          <span>Prep + shopping tools</span>
-          <span>Author-led education</span>
-        </div>
-      </div>
       <BeginnerGuideLinks />
-      {page === "home" && <BlogSpotlight />}
-      <section aria-labelledby="beginner-path-heading" className="growth-section border-b border-white/10">
+      <section
+        id="exercise-preview"
+        className="growth-section"
+        aria-labelledby="exercise-preview-title"
+      >
         <div className="growth-wrap">
-          <p className="growth-kicker">YOUR FIRST WEEK / THREE PRACTICAL STEPS</p>
-          <h2 id="beginner-path-heading">Less guessing.<br /><em>A clear place to begin.</em></h2>
-          <ol className="mt-8 grid gap-6 md:grid-cols-3">
-            {[
-              { title: "01 / Start with a plan", description: "Choose home or gym options in the free 7-day starter. Adapt the week to your current ability.", href: STARTER_PLAN_URL, label: "Open your first-week plan" },
-              { title: "02 / Learn your movements", description: "Use the exercise guides to review setup and form before your session. Start with manageable resistance.", href: "/exercises", label: "Browse exercise guides" },
-              { title: "03 / Make meals simpler", description: "Explore meal-prep and shopping tools to make your week easier. Build habits you can repeat.", href: "/nutrition/meal-prep", label: "Explore meal prep" },
-            ].map(step => <li key={step.href} className="border-l-2 border-lime pl-5">
-              <h3 className="display text-xl font-semibold text-white">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/75">{step.description}</p>
-              <a href={step.href} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-lime underline underline-offset-4">{step.label} <span aria-hidden="true" className="ml-2">→</span></a>
-            </li>)}
-          </ol>
-          <p className="growth-fine mt-5">General education for adults, not individualized medical advice. Choose a comfortable pace and seek qualified guidance when needed.</p>
-        </div>
-      </section>
-      <HomepageWodPreview />
-      <section id="btb-reading-room" className="growth-section bg-[#0b0b0b]">
-        <div className="growth-wrap grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_220px]">
-          <div>
-            <p className="growth-kicker">BTB READING ROOM / FREE CHAPTER 1</p>
-            <h2>Build your fitness foundation.<br /><em>Start with the free chapter.</em></h2>
-            <p className="growth-lead">Get a practical introduction to the ideas behind <i>BTB: The Foundation of Fitness and Health</i>—a clear place to begin with training, nutrition, and healthier routines.</p>
-            <div className="growth-actions">
-              <a className="growth-action" href="/BTB_Chapter_1.pdf" download>Download Free Chapter 1 (PDF) ↓</a>
-              <a className="growth-secondary" href="https://www.amazon.com/dp/B0HCMVK5ZN" target="_blank" rel="noopener noreferrer">Explore the full book ↗</a>
-            </div>
-            <p className="growth-fine">Free PDF · No email gate · Read at your own pace</p>
-          </div>
-          <img src="/images/books/btb-volume-1.jpg" alt="BTB: The Foundation of Fitness and Health book cover" className="mx-auto w-44 border border-lime/50 shadow-[-10px_12px_0_#8cff00]" loading="lazy" />
-        </div>
-      </section>
-      <section id="exercise-preview" className="growth-section">
-        <div className="growth-wrap">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <div className="growth-section-heading">
             <div>
-              <p className="growth-kicker">EXERCISE LIBRARY / 54 PLATES</p>
-              <h2>Learn the movement.<br /><em>Own the form.</em></h2>
+              <p className="growth-kicker">
+                EXERCISE LIBRARY / {EXERCISES.length} GUIDES
+              </p>
+              <h2 id="exercise-preview-title">
+                Learn the movement. <em>Own the form.</em>
+              </h2>
+              <p>
+                Check your setup, follow the form cues, and see what to avoid.
+              </p>
             </div>
-            <a href="/exercises#exercise-results" className="growth-secondary">View all 54 plates →</a>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FEATURED_PLATES.map((exercise) => (
-              <a key={exercise.slug} href={`/e/${exercise.slug}`} className="group border border-white/12 bg-black transition-colors hover:border-lime">
-                <img src={exercise.image} alt={`${exercise.name} exercise guide`} className="aspect-[4/5] w-full object-cover object-top" loading="lazy" />
-                <div className="p-3">
-                  <p className="growth-kicker">{exercise.category}</p>
-                  <h3 className="display mt-1 font-semibold text-white group-hover:text-lime">{exercise.name}</h3>
-                  <p className="mt-1 text-xs text-white/50">{exercise.difficulty} · {exercise.equipment}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="btb-app" className="growth-section bg-[#0b0b0b]">
-        <div className="growth-wrap growth-split">
-          <div>
-            <p className="growth-kicker">BTB FITNESS &amp; HEALTH / COMPANION APP</p>
-            <h2>Bring your training<br /><em>and health tools together.</em></h2>
-            <p className="growth-lead">Explore the BTB Fitness &amp; Health app for workout tracking, personalized training plans, nutrition logging, health measurements, and a fitness education library.</p>
-            <a className="growth-action" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="View BTB on the App Store ↗ (opens in a new tab)">View BTB on the App Store ↗</a>
-            <p className="growth-fine">The app is a separate product; website planner data is not currently synced with app records.</p>
-          </div>
-          <div className="border border-lime/40 p-5">
-            <p className="growth-kicker">AFTER THE FREE CHAPTER</p>
-            <h3>Choose your next step.</h3>
-            <div className="mt-4 flex flex-col gap-3">
-              <a className="growth-text-link" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Explore the companion app ↗</a>
-              <a className="growth-text-link" href="https://www.amazon.com/dp/B0HCMVK5ZN" target="_blank" rel="noopener noreferrer">Find the full book ↗</a>
-              <a className="growth-text-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Follow BTB on Instagram (opens in a new tab)">Follow BTB on Instagram ↗</a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <StarterPlanPromo />
-      <section className="growth-section">
-        <div className="growth-wrap growth-split">
-          <div>
-            <p className="growth-kicker">NOT MORE TOOLS. A USEFUL NEXT STEP.</p>
-            <h2>
-              Make the week
-              <br />
-              <em>work together.</em>
-            </h2>
-            <p className="growth-lead">
-              A workout saved on your phone isn't a routine. A grocery list
-              isn't a meal. BTB helps you connect the next practical steps.
-            </p>
-            <a className="growth-text-link" href="/start">
-              Find your starting point →
+            <a href="/exercises#exercise-results" className="growth-text-link">
+              Browse all {EXERCISES.length} exercises{" "}
+              <span aria-hidden="true" className="ml-2">
+                →
+              </span>
             </a>
           </div>
-          <ol className="growth-steps">
-            <li>
-              <span>01</span>
-              <div>
-                <h3>Learn before you load.</h3>
-                <p>
-                  Explore setup, movement cues and common mistakes in the
-                  exercise library.
-                </p>
-                <a href="/exercises">Open the library →</a>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <h3>Plan meals you can cook.</h3>
-                <p>
-                  Choose complete recipes, check portions and turn ingredients
-                  into groceries.
-                </p>
-                <a href={plannerUrl}>Try the recipe planner ↗</a>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <h3>Prep. Review. Repeat.</h3>
-                <p>
-                  Use a prep checklist, safe-storage guidance and saved weeks
-                  that fit your schedule.
-                </p>
+          <ul className="growth-exercise-grid">
+            {FEATURED_PLATES.map(exercise => (
+              <li key={exercise.slug}>
                 <a
-                  href="/downloads/btb-weekly-starter.html"
-                  target="_blank"
-                  rel="noreferrer"
+                  href={`/e/${exercise.slug}`}
+                  className="growth-exercise-card"
                 >
-                  Open the weekly worksheet ↗
+                  <img
+                    src={exercise.image}
+                    alt=""
+                    width={400}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div>
+                    <span className="growth-kicker">{exercise.category}</span>
+                    <h3>{exercise.name}</h3>
+                    <p>
+                      {exercise.difficulty} · {exercise.equipment}
+                    </p>
+                  </div>
                 </a>
-              </div>
-            </li>
-          </ol>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-      <section className="growth-section growth-tool-section">
-        <div className="growth-wrap growth-split">
-          <div>
-            <p className="growth-kicker">BTB MEAL PLANNER / FREE WEB TOOL</p>
-            <h2>
-              A real meal.
-              <br />
-              <em>A clearer plan.</em>
-            </h2>
-            <p className="growth-lead">
-              Explore ingredients and cooking steps, save a recipe week, and see
-              what to shop and prep. Your plan stays in this browser; no cloud
-              sync is claimed.
-            </p>
-            <a href={plannerUrl} className="growth-action">
-              Open complete-recipe planning ↗
-            </a>
-          </div>
-          <div className="growth-tool-preview">
-            <span className="growth-kicker">
-              YOUR NEXT WEEK / EXAMPLE WORKFLOW
-            </span>
-            <h3>From recipe to routine.</h3>
-            <div className="growth-preview-lines">
-              <p>
-                <span>01 / MEALS</span>Choose complete recipes
-              </p>
-              <p>
-                <span>02 / SHOP</span>Aggregate ingredient quantities
-              </p>
-              <p>
-                <span>03 / PREP</span>Batch, label and store safely
-              </p>
-            </div>
-            <p className="growth-fine">
-              Illustrative workflow, not a logged or generated personal plan.
-              Nutrition, price and time estimates need your review.
-            </p>
-          </div>
+      <section
+        className="growth-section growth-explore"
+        aria-labelledby="explore-btb-title"
+      >
+        <div className="growth-wrap">
+          <p className="growth-kicker">BEYOND THE FIRST WEEK</p>
+          <h2 id="explore-btb-title">
+            Explore <em>BTB.</em>
+          </h2>
+          <ul className="growth-explore-grid">
+            {tools.map(
+              ({ title, description, href, label, external, extra }) => (
+                <li
+                  key={href}
+                  id={href === APP_STORE_URL ? "btb-app" : undefined}
+                >
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <div>
+                    <a
+                      href={href}
+                      className="growth-text-link"
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                    >
+                      {label}{" "}
+                      <span className="ml-1" aria-hidden="true">
+                        {external ? "↗" : "→"}
+                      </span>
+                      {external && (
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      )}
+                    </a>
+                    {extra && (
+                      <a
+                        href={extra.href}
+                        className="growth-text-link"
+                        target={extra.external ? "_blank" : undefined}
+                        rel={extra.external ? "noopener noreferrer" : undefined}
+                      >
+                        {extra.label}{" "}
+                        <span className="ml-1" aria-hidden="true">
+                          {extra.external ? "↗" : "→"}
+                        </span>
+                        {extra.external && (
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        )}
+                      </a>
+                    )}
+                  </div>
+                </li>
+              )
+            )}
+          </ul>
         </div>
       </section>
-      <section className="growth-section">
-        <div className="growth-wrap growth-author">
-          <img
-            src="/images/books/btb-volume-1.jpg"
-            alt="BTB Foundations of Health and Nutrition book cover"
-            loading="lazy"
-          />
+      <section
+        id="btb-reading-room"
+        className="growth-section"
+        aria-label="About BTB"
+      >
+        <div className="growth-wrap growth-about">
           <div>
             <p className="growth-kicker">MEET THE CREATOR / JARVIS DIXON</p>
             <h2>
-              From the page
-              <br />
-              <em>to your practice.</em>
+              Behind <em>BTB.</em>
             </h2>
-            <p className="growth-lead">
-              BTB connects Jarvis Dixon's published fitness and nutrition
-              education with practical tools you can put to use outside the gym.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-white/65">
-              The BTB method starts with learning sound movement, choosing a realistic training and meal plan, then reviewing what fits your life and repeating the habits that work.
-            </p>
-            <p>
-              Explore the book, browse a form guide, or start a planning week.
-              Author status is not a substitute for individual advice from a
-              qualified professional.
-            </p>
-            <div className="growth-actions">
-              <a
-                className="growth-secondary"
-                href="https://www.amazon.com/dp/B0HCMVK5ZN"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Explore the book on Amazon ↗
-              </a>
-              <a className="growth-text-link" href="/learn">
-                Read BTB education →
-              </a>
+            <div className="growth-book">
+              <img
+                src="/images/books/btb-volume-1.jpg"
+                alt="Cover of BTB: The Foundation of Fitness and Health"
+                width={120}
+                height={180}
+                loading="lazy"
+              />
+              <div>
+                <p>
+                  Jarvis Dixon created BTB to turn the ideas in{" "}
+                  <i>BTB: The Foundation of Fitness and Health</i> into
+                  practical steps for training and nutrition.
+                </p>
+                <a
+                  href="/BTB_Chapter_1.pdf"
+                  download
+                  className="growth-text-link"
+                >
+                  Download Free Chapter 1 (PDF) ↓
+                </a>
+                <a
+                  href="https://www.amazon.com/dp/B0HCMVK5ZN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="growth-text-link"
+                >
+                  Explore the full book ↗{" "}
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
             </div>
           </div>
+          <HomepagePromoVideo />
         </div>
       </section>
-      <section className="growth-section">
-        <div className="growth-wrap growth-split">
+      <section className="growth-section" aria-labelledby="home-faq-title">
+        <div className="growth-wrap growth-split items-start">
           <div>
-            <p className="growth-kicker">YOUR QUESTIONS / STRAIGHT ANSWERS</p>
-            <h2>
-              Start informed.
-              <br />
-              <em>Stay in control.</em>
+            <p className="growth-kicker">BEFORE YOU START</p>
+            <h2 id="home-faq-title">
+              A few common <em>questions.</em>
             </h2>
+            <a className="growth-text-link" href="/start#btb-inquiry">
+              Ask BTB a question →
+            </a>
           </div>
           <div className="growth-faq">
             <details>
               <summary>Do I need to pay to start?</summary>
               <p>
-                No. The current website resources and browser Meal Planner are
-                free. BTB Plus is a proposed membership, not an active
-                subscription.
+                No. The 7-day plan, PDF and current web tools are free. No
+                account or email signup is needed for the starter plan.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need a gym membership?</summary>
+              <p>
+                No. The plan includes equipment-light home workouts as well as
+                gym options. Pick what works for you and adapt it to your
+                current ability.
               </p>
             </details>
             <details>
@@ -521,9 +495,9 @@ export function GrowthContent({
                 Is this personalized medical or nutrition advice?
               </summary>
               <p>
-                No. These are educational resources and planning estimates.
-                Speak with a qualified professional for individual health,
-                injury or clinical dietary needs. Check labels and allergens.
+                No. BTB provides general education. Speak with a qualified
+                professional for individual health, injury or clinical dietary
+                needs.
               </p>
             </details>
             <details>
@@ -531,44 +505,37 @@ export function GrowthContent({
                 Will my planner data follow me to another device?
               </summary>
               <p>
-                Not currently. The Meal Planner stores records in your browser.
-                Export your records for safekeeping and avoid clearing browser
-                data without a backup.
-              </p>
-            </details>
-            <details>
-              <summary>Where do I get the BTB app?</summary>
-              <p>
-                <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
-                  Open the official BTB Fitness & Health App Store listing ↗
-                </a>
-                . It is a separate product; shared login or synchronized planner
-                records are not included.
+                No. The web Meal Planner stores records in your browser. Export
+                your records before clearing browser data. The separate BTB app
+                does not share planner data.
               </p>
             </details>
           </div>
         </div>
       </section>
-      <section className="growth-section growth-final">
+      <section
+        className="growth-section growth-final"
+        aria-labelledby="home-final-title"
+      >
         <div className="growth-wrap">
-          <p className="growth-kicker">THE NEXT STEP IS SMALL</p>
-          <h2>
-            Build a week
-            <br />
-            <em>you can actually follow.</em>
+          <p className="growth-kicker">
+            ONE WEEK. ONE MANAGEABLE STEP AT A TIME.
+          </p>
+          <h2 id="home-final-title">
+            Ready for <em>day one?</em>
           </h2>
           <div className="growth-actions">
-            <a className="growth-action" href={plannerUrl}>
-              Try BTB Meal Planner ↗
+            <a className="growth-action" href={STARTER_PLAN_URL}>
+              Get the free 7-day plan <span aria-hidden="true">→</span>
             </a>
-            <a className="growth-secondary" href="/start#btb-inquiry">
-              Ask BTB a question →
+            <a
+              className="growth-secondary"
+              href={STARTER_PDF_URL}
+              download="BTB-7-Day-Starter-Plan.pdf"
+            >
+              Download the PDF <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <p className="growth-fine">
-            Curious about future membership?{" "}
-            <a href="/plus">Help shape BTB Plus →</a>
-          </p>
         </div>
       </section>
     </main>

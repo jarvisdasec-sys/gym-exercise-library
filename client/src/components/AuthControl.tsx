@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { isValidEmail } from "@/lib/passwordRecovery";
 import { Link } from "wouter";
 
-export function AuthControl() {
+export function AuthControl({ compact = false }: { compact?: boolean } = {}) {
   const { user, configured, requestPasswordReset, signIn, signInWithGoogle, signOut, signUp } = useAuth();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
@@ -49,8 +49,8 @@ export function AuthControl() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex border border-lime/50 px-3 py-2 text-xs font-semibold text-lime transition-colors hover:bg-lime hover:text-black">
-        Sign In / Sign Up
+      <button type="button" onClick={() => setOpen(true)} className={compact ? "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border border-white/20 px-2 text-xs font-semibold text-white transition-colors hover:border-lime hover:text-lime sm:px-3" : "inline-flex border border-lime/50 px-3 py-2 text-xs font-semibold text-lime transition-colors hover:bg-lime hover:text-black"}>
+        {compact ? <>Sign In<span className="hidden sm:inline">&nbsp;/ Sign Up</span></> : "Sign In / Sign Up"}
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="border-lime/35 bg-[#0b0b0b] text-white sm:max-w-sm">

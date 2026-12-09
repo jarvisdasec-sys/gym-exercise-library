@@ -3,6 +3,8 @@ import { createServer } from "http";
 import { readFile } from "node:fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
+import { BLOG_ARTICLE_PATH, RETIRED_ROUTE_REDIRECTS } from "../client/src/lib/routes";
+import { communityArticleStatus } from "./communityArticle";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,19 +19,6 @@ type RouteManifest = {
 function normalizePathname(value: string) {
   if (value === "/") return value;
   return value.replace(/\/+$/, "") || "/";
-}
-
-export function matchesRoutePattern(pattern: string, pathname: string) {
-  const patternSegments = normalizePathname(pattern).split("/").filter(Boolean);
-  const pathSegments = normalizePathname(pathname).split("/").filter(Boolean);
-  return (
-    patternSegments.length === pathSegments.length &&
-    patternSegments.every((segment, index) =>
-      segment.startsWith(":")
-        ? pathSegments[index].length > 0
-        : segment === pathSegments[index]
-    )
-  );
 }
 
 async function loadRouteManifest(staticPath: string): Promise<RouteManifest> {
@@ -69,9 +58,6 @@ export async function createApp(staticPath: string) {
   const manifest = await loadRouteManifest(staticPath);
   const app = express();
   const appRoutes = new Set(manifest.appRoutes.map(normalizePathname));
-  const appRoutePatterns = Array.from(appRoutes).filter(route =>
-    route.includes(":")
-  );
   const guideSlugs = new Set(manifest.guideSlugs);
   const cardioSlugs = new Set(manifest.cardioSlugs);
   const snapshots = new Map(
@@ -80,6 +66,14 @@ export async function createApp(staticPath: string) {
       file,
     ])
   );
+
+  for (const [source, destination] of Object.entries(RETIRED_ROUTE_REDIRECTS)) {
+    app.get(source, (req, res) => {
+      const search = new URL(req.url, "http://localhost").search;
+      const [pathname, hash] = destination.split("#");
+      res.redirect(308, `${pathname}${search}${hash ? `#${hash}` : ""}`);
+    });
+  }
 
   // Files produced by Vite and the public crawler artifacts retain ordinary
   // static behavior. A missing asset falls through and receives a true 404.
@@ -97,16 +91,30 @@ export async function createApp(staticPath: string) {
     return res.sendFile(path.join(staticPath, "guides", `${slug}.html`));
   });
 
+  app.get(BLOG_ARTICLE_PATH, async (req, res) => {
+    const snapshot = snapshots.get(normalizePathname(req.path));
+    if (snapshot) return res.sendFile(path.join(staticPath, snapshot));
+    if (appRoutes.has(normalizePathname(req.path))) {
+      return res.sendFile(path.join(staticPath, "app.html"));
+    }
+
+    const status = await communityArticleStatus(req.params.slug);
+    res.set("Cache-Control", "no-store");
+    if (status === 404) return sendNotFound(res, staticPath);
+    if (status === 503) {
+      return res.status(503).set("Retry-After", "30").type("text/plain")
+        .send("The BTB community story is temporarily unavailable. Please try again later.");
+    }
+    return res.sendFile(path.join(staticPath, "app.html"));
+  });
+
   app.get("*", (req, res) => {
     const route = normalizePathname(req.path);
     const snapshot = snapshots.get(route);
     if (snapshot) return res.sendFile(path.join(staticPath, snapshot));
 
     if (route === "/404") return sendNotFound(res, staticPath);
-    if (
-      appRoutes.has(route) ||
-      appRoutePatterns.some(pattern => matchesRoutePattern(pattern, route))
-    ) {
+    if (appRoutes.has(route)) {
       return res.sendFile(path.join(staticPath, "app.html"));
     }
 

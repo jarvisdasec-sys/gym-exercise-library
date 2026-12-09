@@ -40,4 +40,11 @@ export const LEGACY_ROUTE_REDIRECTS = {
   "/nutrition/search": ROUTES.nutrition,
 } as const;
 
+export const RETIRED_ROUTE_REDIRECTS = {
+  ...LEGACY_ROUTE_REDIRECTS,
+  "/app-features": ROUTES.home,
+} as const;
+
+export const BLOG_ARTICLE_PATH = "/blog/:slug";
+
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];

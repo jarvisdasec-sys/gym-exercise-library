@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { BEGINNER_GUIDES } from "../lib/beginnerGuides";
 
-const guideLabels = ["01 / AT THE GYM", "02 / AT HOME", "03 / IN THE KITCHEN"];
+const guideLabels = ["01 / GYM", "02 / HOME", "03 / MEAL PREP"];
 
 export function BeginnerGuideLinks() {
   return (
