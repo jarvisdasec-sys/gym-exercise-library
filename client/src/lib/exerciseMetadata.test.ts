@@ -2,6 +2,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { INDEXED_EXERCISES } from "./exercises";
 import { getExerciseGuide } from "./exerciseGuides";
+import { EXERCISE_SEARCH_GUIDES } from "./exerciseSearchGuides";
+import { isBeginnerGuide } from "./beginnerGuidePaths";
 import {
   applyExerciseGuideMetadata,
   BTB_SITE_ORIGIN,
@@ -22,7 +24,39 @@ describe("public exercise-guide discovery metadata", () => {
     for (const item of metadata) {
       expect(item.url.startsWith(`${BTB_SITE_ORIGIN}/e/`)).toBe(true);
       expect(item.image.startsWith(BTB_SITE_ORIGIN)).toBe(true);
-      expect(item.description).toContain("setup, execution");
+      expect(item.description.trim().length).toBeGreaterThan(60);
+    }
+  });
+
+  it("uses the reviewed search title and unique coaching on exactly five pilot guides", () => {
+    const pilot = {
+      "barbell-bent-over-row": /hinge/i,
+      "preacher-curl": /angled pad/i,
+      "t-bar-row": /landmine/i,
+      "leg-extension": /pivot/i,
+      "dumbbell-lateral-raise": /dumbbell/i,
+    };
+    expect(Object.keys(EXERCISE_SEARCH_GUIDES).sort()).toEqual(
+      Object.keys(pilot).sort()
+    );
+
+    for (const exercise of INDEXED_EXERCISES) {
+      const editorial = EXERCISE_SEARCH_GUIDES[exercise.slug];
+      const metadata = getExerciseGuideMetadata(exercise);
+      if (!editorial) {
+        expect(metadata.description).toContain("setup, execution");
+        continue;
+      }
+      expect(metadata.title).toBe(editorial.title);
+      expect(metadata.title.length).toBeLessThan(60);
+      expect(metadata.description).toBe(editorial.description);
+      expect(getExerciseGuide(exercise).setup.join(" ")).toMatch(
+        pilot[exercise.slug as keyof typeof pilot]
+      );
+      expect(isBeginnerGuide(editorial.next.slug)).toBe(true);
+      const cleanup = applyExerciseGuideMetadata(exercise);
+      expect(document.title).toBe(editorial.title);
+      cleanup();
     }
   });
 

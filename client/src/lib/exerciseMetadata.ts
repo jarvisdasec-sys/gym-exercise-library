@@ -1,4 +1,5 @@
 import type { Exercise } from "@/lib/exercises";
+import { EXERCISE_SEARCH_GUIDES } from "./exerciseSearchGuides";
 
 export const BTB_SITE_ORIGIN = "https://www.btbfitnessandhealth.com";
 
@@ -21,9 +22,10 @@ export function absolutePublicUrl(value: string): string {
 export function getExerciseGuideMetadata(
   exercise: Exercise
 ): ExerciseGuideMetadata {
+  const searchGuide = EXERCISE_SEARCH_GUIDES[exercise.slug];
   return {
-    title: `${exercise.name} Form Guide | BTB Fitness & Health`,
-    description: `${exercise.name} form guide: setup, execution, coaching cues, common mistakes, breathing, tempo, and safety notes for ${exercise.primary.toLowerCase()}.`,
+    title: searchGuide?.title ?? `${exercise.name} Form Guide | BTB Fitness & Health`,
+    description: searchGuide?.description ?? `${exercise.name} form guide: setup, execution, coaching cues, common mistakes, breathing, tempo, and safety notes for ${exercise.primary.toLowerCase()}.`,
     url: exerciseGuideUrl(exercise.slug),
     image: absolutePublicUrl(exercise.image),
     imageAlt: `${exercise.name} exercise form guide`,

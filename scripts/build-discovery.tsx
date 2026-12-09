@@ -14,6 +14,8 @@ import {
   type IndexedExercise,
 } from "../client/src/lib/exercises";
 import { getExerciseGuide } from "../client/src/lib/exerciseGuides";
+import { EXERCISE_SEARCH_GUIDES } from "../client/src/lib/exerciseSearchGuides";
+import { ExerciseSearchDetails } from "../client/src/components/ExerciseSearchDetails";
 import { LEGACY_ROUTE_REDIRECTS, ROUTES } from "../client/src/lib/routes";
 import { WORKOUTS } from "../client/src/lib/workouts";
 import {
@@ -34,29 +36,6 @@ import { BlogArticleContent } from "../client/src/components/BlogArticleContent"
 const output = path.resolve("dist/public");
 const guidesOutput = path.join(output, "guides");
 const PUBLIC_IMAGE = `${BTB_SITE_ORIGIN}/images/site/btb-movement-index-hero.jpg`;
-
-// Search-intent titles for guides whose generic template title does not match
-// the queries people actually use. Keep each title under 60 characters.
-const EXERCISE_SEO_OVERRIDES: Record<
-  string,
-  { title: string; description: string }
-> = {
-  "barbell-bent-over-row": {
-    title: "Barbell Bent-Over Row Form: Setup & Mistakes | BTB Fitness",
-    description:
-      "Barbell bent-over row form: hip-hinge setup, rowing path, common mistakes, and easier and harder versions. A free guide from BTB Fitness & Health.",
-  },
-  "t-bar-row": {
-    title: "T-Bar Row Form: Setup, Cues & Mistakes | BTB Fitness",
-    description:
-      "T-bar row form: setup, execution, coaching cues, common mistakes, and easier and harder versions. A free guide from BTB Fitness & Health.",
-  },
-  "preacher-curl": {
-    title: "Preacher Curl Form: Setup, Cues & Mistakes | BTB Fitness",
-    description:
-      "Preacher curl form: bench setup, controlled curl, coaching cues, common mistakes, and easier and harder versions. A free guide from BTB Fitness & Health.",
-  },
-};
 
 // Visible FAQs for cardio guides. The same questions and answers are emitted
 // as FAQPage structured data, so every answer must appear on the page.
@@ -467,6 +446,7 @@ function GuideDetail({ label, value }: { label: string; value: string }) {
 
 function StaticGuide({ exercise }: { exercise: IndexedExercise }) {
   const guide = getExerciseGuide(exercise);
+  const searchGuide = EXERCISE_SEARCH_GUIDES[exercise.slug];
   const category = CATEGORIES.find(item => item.id === exercise.category);
   const related = INDEXED_EXERCISES.filter(
     item => item.category === exercise.category && item.slug !== exercise.slug
@@ -483,8 +463,8 @@ function StaticGuide({ exercise }: { exercise: IndexedExercise }) {
           {exercise.name}
         </h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/70">
-          Learn the setup, execution, cues, mistakes, and safer progressions for
-          this movement before adding load.
+          {searchGuide?.intro ??
+            "Learn the setup, execution, cues, mistakes, and safer progressions for this movement before adding load."}
         </p>
         <dl className="mt-5 grid gap-3 border-y border-white/10 py-4 text-sm sm:grid-cols-3">
           <div>
@@ -533,6 +513,8 @@ function StaticGuide({ exercise }: { exercise: IndexedExercise }) {
           Stop if pain—not normal effort—changes the movement, and seek
           qualified help for individual health or injury concerns.
         </aside>
+
+        <ExerciseSearchDetails slug={exercise.slug} />
 
         <div className="mt-8 flex flex-wrap gap-4 text-sm">
           <a href="/7-day-starter" className="font-semibold text-lime">
@@ -1380,10 +1362,7 @@ await writeFile(
 );
 
 for (const exercise of INDEXED_EXERCISES) {
-  const metadata = {
-    ...getExerciseGuideMetadata(exercise),
-    ...EXERCISE_SEO_OVERRIDES[exercise.slug],
-  };
+  const metadata = getExerciseGuideMetadata(exercise);
   await writeFile(
     path.join(guidesOutput, `${exercise.slug}.html`),
     renderPage(

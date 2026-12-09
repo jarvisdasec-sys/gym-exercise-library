@@ -424,7 +424,7 @@ export const EXERCISES: Exercise[] = [
     category: "arms",
     equipment: "Preacher Bench + EZ-Bar",
     difficulty: "Intermediate",
-    primary: "Biceps Short Head",
+    primary: "Biceps",
     image: "/images/exercises/preacher_curl.png",
   },
   {
