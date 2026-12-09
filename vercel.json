@@ -115,6 +115,22 @@
       "destination": "/blog-articles/a-simple-first-strength-week.html"
     },
     {
+      "source": "/blog/beginner-strength-workout-at-home",
+      "destination": "/blog-articles/beginner-strength-workout-at-home.html"
+    },
+    {
+      "source": "/blog/beginner-strength-workout-at-home/",
+      "destination": "/blog-articles/beginner-strength-workout-at-home.html"
+    },
+    {
+      "source": "/blog/easy-meal-prep-for-your-first-training-week",
+      "destination": "/blog-articles/easy-meal-prep-for-your-first-training-week.html"
+    },
+    {
+      "source": "/blog/easy-meal-prep-for-your-first-training-week/",
+      "destination": "/blog-articles/easy-meal-prep-for-your-first-training-week.html"
+    },
+    {
       "source": "/blog/everyday-health-small-habits",
       "destination": "/blog-articles/everyday-health-small-habits.html"
     },

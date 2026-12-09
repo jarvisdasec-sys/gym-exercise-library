@@ -1,3 +1,5 @@
+import { BEGINNER_GUIDES } from "./beginnerGuides";
+
 export const BLOG_CATEGORIES = ["Weight Lifting", "Health", "Cardio", "Gear"] as const;
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 export type BlogFilter = "All topics" | BlogCategory;
@@ -11,43 +13,12 @@ export type BlogPost = {
   readTime: number;
   image: string;
   imageAlt: string;
+  resources?: { label: string; href: string }[];
   sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
 };
 
 export const BLOG_POSTS: BlogPost[] = [
-  {
-    slug: "a-simple-first-strength-week",
-    category: "Weight Lifting",
-    title: "A simple first strength week",
-    summary: "Build a repeatable lifting habit with a few movements, steady practice, and room to recover.",
-    author: "BTB Fitness & Health",
-    readTime: 4,
-    image: "/images/site/btb-workouts-hero.jpg",
-    imageAlt: "BTB workout training floor",
-    sections: [
-      {
-        heading: "Keep the first plan small",
-        paragraphs: [
-          "A useful strength plan does not need a long list of exercises. Start with a handful of movements that cover the body, learn the setup, and leave enough energy to come back for the next session.",
-          "For a first week, two nonconsecutive full-body sessions can be easier to organize than trying to train every day. Choose a push, a pull, a squat or hinge, and an optional core movement from the BTB exercise library.",
-        ],
-        bullets: ["Use a load you can control through the full movement.", "Begin with a small number of comfortable sets.", "Write down what you did so next time is easier to plan."],
-      },
-      {
-        heading: "Practice before you chase numbers",
-        paragraphs: [
-          "Set your stance and equipment before the first rep. Move smoothly, keep the range comfortable, and stop a set when technique starts to change. A lighter option is still real training when it lets you practice with control.",
-          "Progress can mean repeating the same session with more confidence. Add difficulty gradually only when the current version feels manageable and recovery is going well.",
-        ],
-      },
-      {
-        heading: "Make recovery part of the schedule",
-        paragraphs: [
-          "A plan is repeatable when it fits around sleep, work, and the rest of life. Keep a rest day between harder sessions if that suits you, and adjust the exercise or seek qualified advice when pain, injury, or a medical concern is involved.",
-        ],
-      },
-    ],
-  },
+  ...BEGINNER_GUIDES,
   {
     slug: "everyday-health-small-habits",
     category: "Health",

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BlogArticleContent } from "./BlogArticleContent";
+import { isBeginnerGuide } from "../lib/beginnerGuidePaths";
 import { BLOG_POSTS } from "../lib/blog";
 import { getBlogPostMetadata } from "../lib/blogMetadata";
 import { applyFallbackRouteMetadata } from "../lib/defaultRouteMetadata";
@@ -26,7 +27,13 @@ describe("public authored blog articles", () => {
       expect(document.querySelector(".blog-scope-note")?.textContent).toContain("General education only—not medical advice");
       expect(document.querySelector('a[href="/blog/contribute"]')).not.toBeNull();
       expect(document.querySelector(".blog-next-story")?.getAttribute("href")).toMatch(/^\/blog\//);
-      expect(document.querySelector('a[href="/7-day-starter"]') !== null).toBe(post.slug === "a-simple-first-strength-week");
+      expect(document.querySelector('a[href="/7-day-starter"]') !== null).toBe(isBeginnerGuide(post.slug));
+      if (isBeginnerGuide(post.slug)) {
+        expect(document.querySelectorAll('[aria-label="More first-week guides"] a')).toHaveLength(2);
+        for (const resource of post.resources ?? []) {
+          expect(document.querySelector(`a[href="${resource.href}"]`)?.textContent).toBe(resource.label);
+        }
+      }
     });
 
     it(`keeps ${post.slug} client metadata equal to its static metadata`, () => {
