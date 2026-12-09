@@ -17,10 +17,12 @@ import { SiteNav } from "@/components/SiteNav";
 import { Link, useParams } from "wouter";
 import { ArrowRight, Bookmark, Download, Dumbbell, ExternalLink, QrCode, Video } from "lucide-react";
 import { PlateQr } from "@/components/PlateQr";
+import { ExerciseSearchDetails } from "@/components/ExerciseSearchDetails";
 import { plateUrl, plateUrlLabel } from "@/lib/plateUrl";
 import { CATEGORIES, INDEXED_EXERCISES } from "@/lib/exercises";
 import { WORKOUTS } from "@/lib/workouts";
 import { getExerciseGuide } from "@/lib/exerciseGuides";
+import { EXERCISE_SEARCH_GUIDES } from "@/lib/exerciseSearchGuides";
 import { applyExerciseGuideMetadata } from "@/lib/exerciseMetadata";
 import { useSaved } from "@/contexts/SavedContext";
 import { useAuth } from "@/contexts/AuthContext";
@@ -84,6 +86,7 @@ export default function ExercisePlate() {
     exercise.category;
   const url = plateUrl(exercise.slug);
   const guide = getExerciseGuide(exercise);
+  const searchGuide = EXERCISE_SEARCH_GUIDES[exercise.slug];
   const video = getExerciseVideo(exercise.slug);
   const saved = isFavorite(exercise.slug);
 
@@ -279,7 +282,7 @@ export default function ExercisePlate() {
                 <span className="meta text-[0.45rem] text-lime">Coach’s guide · Form first</span>
               </div>
               <h2 className="display text-2xl font-bold text-white sm:text-3xl">Run the movement clean.</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/55">Use the guide with the blueprint. Pick a load that makes every rep look like the first one.</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/55">{searchGuide?.intro ?? "Use the guide with the blueprint. Pick a load that makes every rep look like the first one."}</p>
             </div>
             <span className="meta border border-lime/35 px-3 py-2 text-[0.45rem] text-lime">{exercise.difficulty} · {exercise.primary}</span>
           </div>
@@ -301,6 +304,7 @@ export default function ExercisePlate() {
             <InfoBlock label="Scale it down" value={guide.easier} />
             <InfoBlock label="Progress it" value={guide.harder} />
           </div>
+          <ExerciseSearchDetails slug={exercise.slug} />
         </div>
       </section>
 
